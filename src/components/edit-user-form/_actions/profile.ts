@@ -1,10 +1,13 @@
 "use server";
 import { Pages, Routes } from "@/constants/enums";
+import cloudinary from "@/lib/cloudinary";
 import { getCurrentLocale } from "@/lib/getCurrentLocale";
 import { db } from "@/lib/prisma";
 import getTrans from "@/lib/translation";
+import { authOptions } from "@/server/auth";
 import { updateProfileSchema } from "@/validations/profile";
 import { UserRole } from "@prisma/client";
+import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 
 export const updateProfile = async (
@@ -14,6 +17,15 @@ export const updateProfile = async (
 ) => {
   const locale = await getCurrentLocale();
   const translations = await getTrans(locale);
+  // Anyone can call a server action, so the account comes from the session, never from the form
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.email) {
+    return {
+      message: translations.messages.userNotFound,
+      status: 401,
+      formData,
+    };
+  }
   const result = updateProfileSchema(translations).safeParse(
     Object.fromEntries(formData.entries())
   );
@@ -25,15 +37,19 @@ export const updateProfile = async (
     };
   }
   const data = result.data;
-  const imageFile = data.image as File;
-  const imageUrl = Boolean(imageFile.size)
-    ? await getImageUrl(imageFile)
-    : undefined;
+  const imageFile = data.image as File | undefined;
+  if (imageFile?.size && !IMAGE_TYPES.includes(imageFile.type)) {
+    return {
+      message: translations.messages.invalidImage,
+      status: 400,
+      formData,
+    };
+  }
 
   try {
     const user = await db.user.findUnique({
       where: {
-        email: data.email,
+        email: session.user.email,
       },
     });
     if (!user) {
@@ -48,9 +64,13 @@ export const updateProfile = async (
         email: user.email,
       },
       data: {
-        ...data,
-        image: imageUrl ?? user.image,
-        role: isAdmin ? UserRole.ADMIN : UserRole.USER,
+        name: data.name,
+        phone: data.phone,
+        streetAddress: data.streetAddress,
+        image: imageFile?.size ? await getImageUrl(imageFile) : user.image,
+        // Only an admin may change a role
+        role:
+          user.role === UserRole.ADMIN && !isAdmin ? UserRole.USER : user.role,
       },
     });
     revalidatePath(`/${locale}/${Routes.PROFILE}`);
@@ -72,22 +92,19 @@ export const updateProfile = async (
   }
 };
 
-const getImageUrl = async (imageFile: File) => {
-  const formData = new FormData();
-  formData.append("file", imageFile);
-  formData.append("pathName", "profile_images");
+// Next refuses a server action body over 1 MB, so the size needs no check here
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
-  try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/upload`,
-      {
-        method: "POST",
-        body: formData,
-      }
-    );
-    const image = (await response.json()) as { url: string };
-    return image.url;
-  } catch (error) {
-    console.error("Error uploading file to Cloudinary:", error);
-  }
+const getImageUrl = async (imageFile: File) => {
+  const base64File = Buffer.from(await imageFile.arrayBuffer()).toString("base64");
+  const uploaded = await cloudinary.uploader.upload(
+    `data:${imageFile.type};base64,${base64File}`,
+    {
+      folder: "profile_images",
+      transformation: [
+        { width: 200, height: 200, crop: "fill", gravity: "face" },
+      ],
+    }
+  );
+  return uploaded.secure_url;
 };

@@ -94,6 +94,7 @@
       "incorrectPassword": "Incorrect password",
       "loginSuccessful": "Login successful",
       "unexpectedError": "An unexpected error occurred",
+      "invalidImage": "The image must be JPG, PNG or WebP",
       "userAlreadyExists": "User already exists.",
       "accountCreated": "Account created successfully",
       "updateProfileSucess": "Profile updated successfull",
