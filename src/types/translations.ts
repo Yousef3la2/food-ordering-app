@@ -85,6 +85,7 @@ type Field = {
       incorrectPassword: string;
       loginSuccessful: string;
       unexpectedError: string;
+      invalidImage: string;
       userAlreadyExists: string;
       accountCreated: string;
       updateProfileSucess: string;
