@@ -94,6 +94,7 @@
       "incorrectPassword": "كلمة المرور غير صحيحة",
       "loginSuccessful": "تم تسجيل الدخول بنجاح",
       "unexpectedError": "حدث خطأ غير متوقع",
+      "invalidImage": "الصورة لازم تكون JPG أو PNG أو WebP",
       "userAlreadyExists": "المستخدم موجود بالفعل",
       "accountCreated": "تم إنشاء الحساب بنجاح",
       "updateProfileSucess": "تم تحديث الملف الشخصي بنجاح",
