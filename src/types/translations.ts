@@ -101,6 +101,13 @@ type Field = {
     cart: {
       title: string;
       noItemsInCart: string;
+      checkout: string;
+      placeOrder: string;
+      payOnDelivery: string;
+      signInToOrder: string;
+      orderPlaced: string;
+      orderNumber: string;
+      cartChanged: string;
     };
     profile: {
       title: string;
@@ -109,6 +116,7 @@ type Field = {
         email: Field;
         phone: Field;
         address: Field;
+        specialRequest: Field;
       };
     };
     admin: {

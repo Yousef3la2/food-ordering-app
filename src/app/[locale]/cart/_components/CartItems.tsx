@@ -76,9 +76,7 @@ function CartItems() {
                   </div>
                   <div className="flex-1 flex items-center gap-4 justify-end">
                     <strong className="text-black ">
-                      {formatCurrency(
-                        item.basePrice + (item.dough?.price || 0)
-                      )}
+                      {formatCurrency(getSubTotal([item]))}
                     </strong>
                     <Button
                       onClick={() =>

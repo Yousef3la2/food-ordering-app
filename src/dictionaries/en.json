@@ -217,7 +217,14 @@
     "create": "Create",
     "cart": {
       "title": "Shopping Cart",
-      "noItemsInCart": "There are no items in your cart. Add some"
+      "noItemsInCart": "There are no items in your cart. Add some",
+      "checkout": "Checkout",
+      "placeOrder": "Place order",
+      "payOnDelivery": "Cash on delivery",
+      "signInToOrder": "Sign in to place your order",
+      "orderPlaced": "Your order was placed",
+      "orderNumber": "Order number",
+      "cartChanged": "Some items or prices changed, so we updated your cart. Check it and order again."
     },
     "copyRight": "© 2025 All rights reserved",
     "noProductsFound": "No products found",
