@@ -76,6 +76,13 @@ export const cartSlice = createSlice({
         localStorage.setItem('cartItems', JSON.stringify(state.items));
       }
     },
+    setCartItems: (state, action: PayloadAction<CartItem[]>) => {
+      state.items = action.payload;
+      // Save updated cart to localStorage
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('cartItems', JSON.stringify(state.items));
+      }
+    },
     clearCart: (state) => {
       state.items = [];
       // Clear localStorage
@@ -86,8 +93,13 @@ export const cartSlice = createSlice({
   },
 });
 
-export const { addCartItem, removeCartItem, removeItemFromCart, clearCart } =
-  cartSlice.actions;
+export const {
+  addCartItem,
+  removeCartItem,
+  removeItemFromCart,
+  setCartItems,
+  clearCart,
+} = cartSlice.actions;
 
 export default cartSlice.reducer;
 
