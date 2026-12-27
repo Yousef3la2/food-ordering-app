@@ -17,6 +17,7 @@ export async function generateStaticParams() {
 export const metadata: Metadata = {
   title: "Pizza Ordering App",
   description: "Order pizza online in English or Arabic",
+  icons: "/assets/logo.svg",
 };
 
 export default async function RootLayout({

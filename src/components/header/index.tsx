@@ -21,8 +21,8 @@ async function Header() {
           className="text-primary font-semibold text-2xl"
         >
           <Image
-            src="/assets/logoPH.png"
-            alt="Logo"
+            src="/assets/logo.svg"
+            alt={translations.logo}
             width="50"
             height="50"
             loading="eager"
