@@ -9,7 +9,6 @@ export const getProductsByCategory = cache(
             Size: true,
             extras: true,
             Dough: true,   
-            orders: true, 
           },
         },
       },
@@ -37,7 +36,6 @@ export const getBestSellers = cache(
         Size: true,
         extras: true,
         Dough: true,   
-        orders: true,  
       },
       take: limit,
     });

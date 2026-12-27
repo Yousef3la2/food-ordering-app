@@ -167,8 +167,13 @@ model Order {
 }
 
 model OrderProduct {
-  id       String @id @default(cuid())
-  quantity Int
+  id        String             @id @default(cuid())
+  quantity  Int
+  // Copied at order time, so later menu changes don't rewrite old orders
+  unitPrice Float?
+  size      ProductSizes?
+  dough     DoughTypes?
+  extras    ExtraIngredients[]
 
   order     Order   @relation(fields: [orderId], references: [id])
   orderId   String
