@@ -127,6 +127,16 @@ type Field = {
         users: string;
         orders: string;
       };
+      orders: {
+        noOrders: string;
+        specialRequest: string;
+        delivery: string;
+        total: string;
+        paid: string;
+        unpaid: string;
+        markPaid: string;
+        markUnpaid: string;
+      };
       categories: {
         form: {
           editName: string;

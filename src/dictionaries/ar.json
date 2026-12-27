@@ -150,6 +150,16 @@
         "users": "المستخدمون",
         "orders": "الطلبات"
       },
+      "orders": {
+        "noOrders": "لا توجد طلبات بعد",
+        "specialRequest": "ملاحظات العميل",
+        "delivery": "التوصيل",
+        "total": "الإجمالي",
+        "paid": "مدفوع",
+        "unpaid": "غير مدفوع",
+        "markPaid": "تأكيد الدفع",
+        "markUnpaid": "إلغاء تأكيد الدفع"
+      },
       "categories": {
         "form": {
           "editName": "تعديل اسم الفئة",
