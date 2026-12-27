@@ -32,6 +32,8 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === Languages.ARABIC ? Directions.RTL : Directions.LTR}
+      // Browser extensions add attributes to <html> before React loads
+      suppressHydrationWarning
     >
       <body
         className={locale === Languages.ARABIC ? "font-cairo" : "font-roboto"}
