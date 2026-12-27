@@ -1,6 +1,9 @@
 import { Translations } from "@/types/translations";
 import { z } from "zod";
 
+// Allows a leading 0, as in local numbers like 010...
+export const PHONE_REGEX = /^\+?\d{8,15}$/;
+
 export const updateProfileSchema = (translations: Translations) => {
   return z.object({
     name: z
@@ -17,7 +20,7 @@ export const updateProfileSchema = (translations: Translations) => {
       .refine(
         (value) => {
           if (!value) return true;
-          return /^\+?[1-9]\d{1,14}$/.test(value);
+          return PHONE_REGEX.test(value);
         },
         {
           message: translations.profile.form.phone.validation?.invalid,
