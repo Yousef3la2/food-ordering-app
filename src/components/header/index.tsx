@@ -21,9 +21,9 @@ async function Header() {
           className="text-primary font-semibold text-2xl"
         >
           <Image
-            src="https://pizzahutaruba.com/san-nicolas-online-orders/wp-content/uploads/sites/4/2023/05/Pizza-hut-logo-1024x257.png"
+            src="/assets/logoPH.png"
             alt="Logo"
-            width="135"
+            width="50"
             height="50"
             loading="eager"
             priority

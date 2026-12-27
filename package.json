@@ -9,6 +9,9 @@
     "lint": "next lint",
     "test": "node --test src/lib/cart.test.mjs"
   },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
+  },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.5.10",
     "@next-auth/prisma-adapter": "^1.0.7",
