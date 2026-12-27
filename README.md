@@ -91,4 +91,4 @@ src/validations/    Form rules
 
 The menu photos are CC0: [Margherita](https://commons.wikimedia.org/w/index.php?curid=176694868), [Pepperoni](https://wordpress.org/photos/photo/914636e748/), [Vegetarian](https://www.rawpixel.com/image/5916950/margherita-pizza), [Pesto Chicken](https://wordpress.org/photos/photo/511680f62e/), [Chicken Supreme](https://wordpress.org/photos/photo/9146b0fb8c/).
 
-This is a learning project. It is not connected to Pizza Hut, whose name and logo belong to their owner.
+This is a learning project, not a real shop.

@@ -17,6 +17,7 @@ export async function generateStaticParams() {
 export const metadata: Metadata = {
   title: "Pizza Ordering App",
   description: "Order pizza online in English or Arabic",
+  icons: "/assets/logo.svg",
 };
 
 export default async function RootLayout({
@@ -31,6 +32,8 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === Languages.ARABIC ? Directions.RTL : Directions.LTR}
+      // Browser extensions add attributes to <html> before React loads
+      suppressHydrationWarning
     >
       <body
         className={locale === Languages.ARABIC ? "font-cairo" : "font-roboto"}
