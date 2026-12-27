@@ -11,6 +11,10 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			cairo: ['"Cairo Variable"', 'sans-serif'],
+  			roboto: ['"Roboto Variable"', 'sans-serif']
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
