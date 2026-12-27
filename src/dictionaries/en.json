@@ -150,6 +150,16 @@
         "users": "Users",
         "orders": "Orders"
       },
+      "orders": {
+        "noOrders": "No orders yet",
+        "specialRequest": "Special request",
+        "delivery": "Delivery",
+        "total": "Total",
+        "paid": "Paid",
+        "unpaid": "Not paid",
+        "markPaid": "Mark as paid",
+        "markUnpaid": "Mark as not paid"
+      },
       "categories": {
         "form": {
           "editName": "Change Category Name",
