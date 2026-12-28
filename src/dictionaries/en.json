@@ -95,6 +95,7 @@
       "loginSuccessful": "Login successful",
       "unexpectedError": "An unexpected error occurred",
       "invalidImage": "The image must be JPG, PNG or WebP",
+      "tooManyAttempts": "Too many attempts. Please try again later",
       "userAlreadyExists": "User already exists.",
       "accountCreated": "Account created successfully",
       "updateProfileSucess": "Profile updated successfull",
@@ -236,6 +237,7 @@
       "orderNumber": "Order number",
       "cartChanged": "Some items or prices changed, so we updated your cart. Check it and order again."
     },
+    "demoNotice": "Demo site: orders are not real and nothing is delivered. Please do not enter real personal details.",
     "copyRight": "© 2025 All rights reserved",
     "noProductsFound": "No products found",
     "noCategoriesFound": "No categories found"

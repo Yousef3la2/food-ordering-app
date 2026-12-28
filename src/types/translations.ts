@@ -86,6 +86,7 @@ type Field = {
       loginSuccessful: string;
       unexpectedError: string;
       invalidImage: string;
+      tooManyAttempts: string;
       userAlreadyExists: string;
       accountCreated: string;
       updateProfileSucess: string;
@@ -202,6 +203,7 @@ type Field = {
     create: string;
     save: string;
     category: string;
+    demoNotice: string;
     copyRight: string;
     noProductsFound: string;
     noCategoriesFound: string;
