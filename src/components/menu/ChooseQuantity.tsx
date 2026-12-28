@@ -1,23 +1,21 @@
 import { useAppDispatch } from "@/redux/hooks";
-import { ProductWithRelations } from "@/types/product";
-import { Dough, Extra, Size } from "@prisma/client";
-import { removeCartItem, addCartItem } from "@/redux/features/cart/cartSlice";
-import React from "react";
+import { Translations } from "@/types/translations";
+import {
+  removeCartItem,
+  removeItemFromCart,
+} from "@/redux/features/cart/cartSlice";
 import { Button } from "@/components/ui/button";
 
-// Specify return type as JSX.Element
 function ChooseQuantity({
   quantity,
-  item,
-  selectedExtras,
-  selectedSize,
-  selectedDough,
+  lineKey,
+  onAdd,
+  text,
 }: {
   quantity: number;
-  selectedExtras: Extra[];
-  selectedSize: Size;
-  selectedDough: Dough;
-  item: ProductWithRelations;
+  lineKey: string;
+  onAdd: () => void;
+  text: Translations["menuItem"];
 }) {
   const dispatch = useAppDispatch();
 
@@ -26,37 +24,21 @@ function ChooseQuantity({
       <div className="flex items-center justify-center gap-2">
         <Button
           variant="outline"
-          onClick={() => dispatch(removeCartItem({ id: item.id }))}
+          onClick={() => dispatch(removeCartItem(lineKey))}
         >
           -
         </Button>
         <div>
-          <span className="text-black">{quantity} in cart</span>
+          <span className="text-black">
+            {quantity} {text.inCart}
+          </span>
         </div>
-        <Button
-          variant="outline"
-          onClick={() =>
-            dispatch(
-              addCartItem({
-                basePrice: item.basePrice,
-                id: item.id,
-                image: item.image,
-                name: item.name,
-                extras: selectedExtras,
-                size: selectedSize,
-                dough: selectedDough,
-              })
-            )
-          }
-        >
+        <Button variant="outline" onClick={onAdd}>
           +
         </Button>
       </div>
-      <Button
-        size="sm"
-        onClick={() => dispatch(removeCartItem({ id: item.id }))}
-      >
-        Remove
+      <Button size="sm" onClick={() => dispatch(removeItemFromCart(lineKey))}>
+        {text.remove}
       </Button>
     </div>
   );

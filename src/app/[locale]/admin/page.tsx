@@ -23,7 +23,11 @@ async function AdminPage({ params }: { params: Promise<{ locale: Locale }> }) {
     <main>
       <section className="section-gap">
         <div className="container">
-          <EditUserForm user={session?.user} translations={translations} />
+          <EditUserForm
+            user={session?.user}
+            translations={translations}
+            canUploadPhoto={Boolean(process.env.CLOUDINARY_API_SECRET)}
+          />
         </div>
       </section>
     </main>

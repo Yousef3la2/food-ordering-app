@@ -1,3 +1,5 @@
+import type { DoughTypes, ExtraIngredients, ProductSizes } from "@prisma/client";
+
 type Field = {
     label: string;
     placeholder: string;
@@ -79,6 +81,20 @@ type Field = {
     };
     menuItem: {
       addToCart: string;
+      pickSize: string;
+      chooseDough: string;
+      anyExtras: string;
+      inCart: string;
+      remove: string;
+      size: string;
+      dough: string;
+      extras: string;
+      options: Record<ProductSizes | DoughTypes | ExtraIngredients, string>;
+    };
+    notFound: {
+      title: string;
+      message: string;
+      home: string;
     };
     messages: {
       userNotFound: string;
@@ -109,6 +125,9 @@ type Field = {
       orderPlaced: string;
       orderNumber: string;
       cartChanged: string;
+      subtotal: string;
+      delivery: string;
+      total: string;
     };
     profile: {
       title: string;

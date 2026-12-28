@@ -17,6 +17,7 @@ const Contact = async () => {
         <div className="mt-8">
           <a
             className="text-4xl underline text-accent"
+            dir="ltr"
             href="tel:+201151715171"
           >
             +201151715171

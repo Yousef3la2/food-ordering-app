@@ -2,8 +2,15 @@ import { formatCurrency } from "@/lib/formatters";
 import Image from "next/image";
 import AddToCartButton from "./add-to-cart-button";
 import { ProductWithRelations } from "@/types/product";
+import { Translations } from "@/types/translations";
 
-function MenuItem({ item }: { item: ProductWithRelations }) {
+function MenuItem({
+  item,
+  text,
+}: {
+  item: ProductWithRelations;
+  text: Translations["menuItem"];
+}) {
   return (
     <li
       className="p-6 rounded-lg text-center
@@ -19,7 +26,7 @@ group hover:bg-white hover:shadow-md hover:shadow-black/25 transition-all"
         </strong>
       </div>
       <p className="text-gray-500 text-sm line-clamp-3">{item.description}</p>
-      <AddToCartButton item={item} />
+      <AddToCartButton item={item} text={text} />
     </li>
   );
 }

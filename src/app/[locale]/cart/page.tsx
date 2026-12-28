@@ -14,10 +14,10 @@ async function CartPage({ params }: { params: Promise<{ locale: Locale }> }) {
       <section className="section-gap">
         <div className="container">
           <h1 className="text-primary text-center font-bold text-4xl italic mb-10">
-            Cart
+            {translations.cart.title}
           </h1>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            <CartItems />
+            <CartItems translations={translations} />
             <CheckoutForm
               translations={translations}
               locale={locale}

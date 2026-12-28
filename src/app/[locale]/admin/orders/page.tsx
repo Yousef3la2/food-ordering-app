@@ -20,7 +20,7 @@ async function OrdersPage({ params }: { params: Promise<{ locale: Locale }> }) {
     redirect(`/${locale}/${Routes.PROFILE}`);
   }
 
-  const { admin, cart, profile } = await getTrans(locale);
+  const { admin, cart, menuItem, profile } = await getTrans(locale);
   const text = admin.orders;
   // shortcut: shows the latest 100 orders, add pages when there are more
   const orders = await db.order.findMany({
@@ -70,7 +70,8 @@ async function OrdersPage({ params }: { params: Promise<{ locale: Locale }> }) {
                         </strong>
                         <p className="text-sm text-accent">
                           {[item.size, item.dough, ...item.extras]
-                            .filter(Boolean)
+                            .filter((name) => name !== null)
+                            .map((name) => menuItem.options[name])
                             .join(", ")}
                         </p>
                       </div>

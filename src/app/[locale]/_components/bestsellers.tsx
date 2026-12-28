@@ -6,6 +6,7 @@ import { getBestSellers } from "@/server/db/products";
 
 async function BestSellers() {
   const bestSellers = await getBestSellers(3);
+  if (bestSellers.length === 0) return null;
   const locale = await getCurrentLocale();
   const { home } = await getTrans(locale);
   const { bestSeller } = home;

@@ -30,7 +30,11 @@ async function ProfilePage({
           <h1 className="text-primary text-center font-bold text-4xl italic mb-10">
             {translations.profile.title}
           </h1>
-          <EditUserForm user={session?.user} translations={translations} />
+          <EditUserForm
+            user={session?.user}
+            translations={translations}
+            canUploadPhoto={Boolean(process.env.CLOUDINARY_API_SECRET)}
+          />
         </div>
       </section>
     </main>

@@ -20,8 +20,10 @@ import { useSession } from "next-auth/react";
 function EditUserForm({
   translations,
   user,
+  canUploadPhoto,
 }: {
   translations: Translations;
+  canUploadPhoto: boolean;
   user: Session["user"];
 }) {
   const session = useSession();
@@ -70,27 +72,31 @@ function EditUserForm({
 
   return (
     <form action={action} className="flex flex-col md:flex-row gap-10">
-      <div className="group relative w-[200px] h-[200px] overflow-hidden rounded-full mx-auto">
-        {selectedImage && (
-          <Image
-            src={selectedImage}
-            alt={user.name}
-            width={200}
-            height={200}
-            className="rounded-full object-cover"
-          />
-        )}
+      {(selectedImage || canUploadPhoto) && (
+        <div className="group relative w-[200px] h-[200px] overflow-hidden rounded-full mx-auto">
+          {selectedImage && (
+            <Image
+              src={selectedImage}
+              alt={user.name}
+              width={200}
+              height={200}
+              className="rounded-full object-cover"
+            />
+          )}
 
-        <div
-          className={`${
-            selectedImage
-              ? "group-hover:opacity-[1] opacity-0  transition-opacity duration-200"
-              : ""
-          } absolute top-0 left-0 w-full h-full bg-gray-50/40`}
-        >
-          <UploadImage setSelectedImage={setSelectedImage} />
+          {canUploadPhoto && (
+            <div
+              className={`${
+                selectedImage
+                  ? "group-hover:opacity-[1] opacity-0  transition-opacity duration-200"
+                  : ""
+              } absolute top-0 left-0 w-full h-full bg-gray-50/40`}
+            >
+              <UploadImage setSelectedImage={setSelectedImage} />
+            </div>
+          )}
         </div>
-      </div>
+      )}
       <div className="flex-1">
         {getFormFields().map((field: IFormField) => {
           const fieldValue =
@@ -112,7 +118,7 @@ function EditUserForm({
               name="admin"
               checked={isAdmin}
               onClick={() => setIsAdmin(!isAdmin)}
-              label="Admin"
+              label={translations.navbar.admin}
             />
           </div>
         )}

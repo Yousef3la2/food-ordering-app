@@ -1,3 +1,4 @@
+import { getLineKey } from '@/lib/cart';
 import { RootState } from '@/redux/store';
 import { Extra, Size, Dough } from '@prisma/client';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
@@ -17,17 +18,9 @@ type CartState = {
   items: CartItem[];
 };
 
-// Initialize cart items safely for SSR
-const getInitialCartItems = (): CartItem[] => {
-  if (typeof window !== 'undefined') {
-    const savedCartItems = localStorage.getItem('cartItems');
-    return savedCartItems ? JSON.parse(savedCartItems) : [];
-  }
-  return []; // Return empty array during SSR
-};
-
+// Starts empty like the server's page; ReduxProvider loads the saved cart after that
 const initialState: CartState = {
-  items: getInitialCartItems(),
+  items: [],
 };
 
 export const cartSlice = createSlice({
@@ -36,13 +29,10 @@ export const cartSlice = createSlice({
   reducers: {
     addCartItem: (state, action: PayloadAction<CartItem>) => {
       const existingItem = state.items.find(
-        (item) => item.id === action.payload.id
+        (item) => getLineKey(item) === getLineKey(action.payload)
       );
       if (existingItem) {
         existingItem.quantity = (existingItem.quantity || 0) + 1;
-        existingItem.size = action.payload.size;
-        existingItem.dough = action.payload.dough;
-        existingItem.extras = action.payload.extras;
       } else {
         state.items.push({ ...action.payload, quantity: 1 });
       }
@@ -51,12 +41,15 @@ export const cartSlice = createSlice({
         localStorage.setItem('cartItems', JSON.stringify(state.items));
       }
     },
-    removeCartItem: (state, action: PayloadAction<{ id: string }>) => {
-      const item = state.items.find((item) => item.id === action.payload.id);
+    // Both take the line key from getLineKey
+    removeCartItem: (state, action: PayloadAction<string>) => {
+      const item = state.items.find(
+        (item) => getLineKey(item) === action.payload
+      );
       if (item) {
         if (item.quantity === 1) {
           state.items = state.items.filter(
-            (item) => item.id !== action.payload.id
+            (item) => getLineKey(item) !== action.payload
           );
         } else {
           item.quantity! -= 1;
@@ -67,9 +60,9 @@ export const cartSlice = createSlice({
         localStorage.setItem('cartItems', JSON.stringify(state.items));
       }
     },
-    removeItemFromCart: (state, action: PayloadAction<{ id: string }>) => {
+    removeItemFromCart: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter(
-        (item) => item.id !== action.payload.id
+        (item) => getLineKey(item) !== action.payload
       );
       // Save updated cart to localStorage
       if (typeof window !== 'undefined') {

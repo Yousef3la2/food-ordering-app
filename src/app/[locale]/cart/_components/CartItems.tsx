@@ -1,25 +1,22 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { deliveryFee, getSubTotal } from "@/lib/cart";
+import { deliveryFee, getLineKey, getSubTotal } from "@/lib/cart";
 import { formatCurrency } from "@/lib/formatters";
 import {
   removeItemFromCart,
   selectCartItems,
 } from "@/redux/features/cart/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { Translations } from "@/types/translations";
 import { Trash2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect } from "react";
 
-function CartItems() {
+function CartItems({ translations }: { translations: Translations }) {
+  const { cart: text, menuItem } = translations;
   const cart = useAppSelector(selectCartItems);
   const dispatch = useAppDispatch();
   const subTotal = getSubTotal(cart);
-
-  useEffect(() => {
-    localStorage.setItem("cartItems", JSON.stringify(cart));
-  }, [cart]);
 
   return (
     <div>
@@ -27,7 +24,7 @@ function CartItems() {
         <>
           <ul>
             {cart.map((item) => (
-              <li key={item.id}>
+              <li key={getLineKey(item)}>
                 <div className="flex flex-col md:flex-row gap-6 justify-between m-5">
                   <div className="flex items-center gap-2">
                     <div className="relative w-24 h-24">
@@ -43,12 +40,12 @@ function CartItems() {
                       <div className="relative">
                         {item.size && (
                           <span className="text-sm text-accent">
-                            Size: {item.size.name}{" "}
+                            {menuItem.size}: {menuItem.options[item.size.name]}{" "}
                           </span>
                         )}
                         {item.dough && (
                           <span className="text-sm text-accent">
-                            | Dough: {item.dough.name}
+                            | {menuItem.dough}: {menuItem.options[item.dough.name]}
                             {"   | "}
                           </span>
                         )}
@@ -59,12 +56,13 @@ function CartItems() {
                         }
                         {item.extras && item.extras.length > 0 && (
                           <div className="flex gap-1">
-                            <span>Extras:</span>
+                            <span>{menuItem.extras}:</span>
                             <ul>
                               {item.extras.map((extra) => (
                                 <li key={extra.id}>
                                   <span className="text-sm text-accent">
-                                    {extra.name} {formatCurrency(extra.price)}{" "}
+                                    {menuItem.options[extra.name]}{" "}
+                                    {formatCurrency(extra.price)}{" "}
                                   </span>
                                 </li>
                               ))}
@@ -80,8 +78,9 @@ function CartItems() {
                     </strong>
                     <Button
                       onClick={() =>
-                        dispatch(removeItemFromCart({ id: item.id }))
+                        dispatch(removeItemFromCart(getLineKey(item)))
                       }
+                      aria-label={`${menuItem.remove} ${item.name}`}
                       variant="secondary"
                       className="border"
                     >
@@ -94,17 +93,17 @@ function CartItems() {
           </ul>
           <div className="flex flex-col justify-end items-end pt-6">
             <span className="text-accent font-medium">
-              Subtotal:
+              {text.subtotal}:{" "}
               <strong className="text-black">{formatCurrency(subTotal)}</strong>
             </span>
             <span className="text-accent font-medium">
-              Delivery:
+              {text.delivery}:{" "}
               <strong className="text-black">
                 {formatCurrency(deliveryFee)}
               </strong>
             </span>
             <span className="text-accent font-medium">
-              Total:
+              {text.total}:{" "}
               <strong className="text-black">
                 {formatCurrency(subTotal + deliveryFee)}
               </strong>
@@ -112,7 +111,7 @@ function CartItems() {
           </div>
         </>
       ) : (
-        <p className="text-accent">There are no items in your cart. Add some</p>
+        <p className="text-accent">{text.noItemsInCart}</p>
       )}
     </div>
   );
