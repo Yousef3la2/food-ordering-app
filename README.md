@@ -2,6 +2,8 @@
 
 A pizza ordering site in English and Arabic. Customers build a cart, place an order and pay on delivery. Admins see the orders and mark them as paid.
 
+**[Try the live demo](https://food-ordering-app-coral-nine.vercel.app)**. Orders there are not real.
+
 Built with Next.js 15, TypeScript, Prisma and PostgreSQL.
 
 ![Home page](docs/screenshots/home.jpg)
