@@ -2,6 +2,7 @@
 
 import { Pages, Routes } from "@/constants/enums";
 import { Locale } from "@/i18n.config";
+import { getClientIp, tooManyAttempts } from "@/lib/attempts";
 import { getCurrentLocale } from "@/lib/getCurrentLocale";
 import { db } from "@/lib/prisma";
 import getTrans from "@/lib/translation";
@@ -23,6 +24,12 @@ export const login = async (
       };
     }
     try {
+      if (
+        (await tooManyAttempts(db, `login:${result.data.email}`, 10, 15)) ||
+        (await tooManyAttempts(db, `login-ip:${await getClientIp()}`, 30, 15))
+      ) {
+        return { message: translations.messages.tooManyAttempts, status: 429 };
+      }
       const user = await db.user.findUnique({
         where: {
           email: result.data.email,
@@ -71,6 +78,13 @@ export const signup = async (prevState: unknown, formData: FormData) => {
     };
   }
   try {
+    if (await tooManyAttempts(db, `signup-ip:${await getClientIp()}`, 10, 60)) {
+      return {
+        status: 429,
+        message: translations.messages.tooManyAttempts,
+        formData,
+      };
+    }
     const user = await db.user.findUnique({
       where: {
         email: result.data.email,

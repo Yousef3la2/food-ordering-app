@@ -14,7 +14,10 @@ async function Header() {
   const initialSession = await getServerSession(authOptions);
   const translations = await getTrans(locale);
   return (
-    <header className="py-4 md:py-6">
+    <header className="pb-4 md:pb-6">
+      <p className="bg-gray-900 text-white text-center text-sm px-4 py-2 mb-4 md:mb-6">
+        {translations.demoNotice}
+      </p>
       <div className="container flex items-center justify-between gap-6 lg:gap-10">
         <Link
           href={`/${locale}`}

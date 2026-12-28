@@ -26,6 +26,7 @@ Built with Next.js 15, TypeScript, Prisma and PostgreSQL.
 - **The server sets the price.** The browser sends product ids, options and quantities. The server reads the prices from the database.
 - **The customer never pays a price they did not see.** If a price changed or an item left the menu, nothing is saved. The cart is updated and the customer confirms again.
 - **Old orders do not change.** Each order line keeps its size, dough, extras and unit price from the time of the order.
+- **Repeated attempts are limited.** Sign-in, sign-up and orders stop for a while after too many tries.
 - **Roles are checked on the server.** Marking an order as paid checks the role in the database, so an admin who lost the role is refused.
 
 ## Run it locally
@@ -56,6 +57,15 @@ You need Node.js 22.18 or newer and PostgreSQL.
 
 To make an admin, sign up in the app, run `npx prisma studio`, and change the `role` of your user to `ADMIN`.
 
+## Put it online
+
+The app runs on Vercel with a Neon PostgreSQL database, both on their free plans.
+
+1. Import this repository in Vercel.
+2. Add `NEXTAUTH_SECRET` as an environment variable. `NEXTAUTH_URL` is not needed there.
+3. In the project's Storage tab, create a Neon database and connect it. This adds `DATABASE_URL`.
+4. Deploy. The build creates the tables and adds the sample menu to an empty database.
+
 ## Commands
 
 | Command | What it does |
@@ -63,7 +73,7 @@ To make an admin, sign up in the app, run `npx prisma studio`, and change the `r
 | `npm run dev` | Start the development server |
 | `npm run build` | Build for production |
 | `npm start` | Run the production build |
-| `npm test` | Run the pricing tests |
+| `npm test` | Run the pricing and attempt limit tests |
 | `npm run lint` | Check the code style |
 
 ## Project structure
@@ -85,7 +95,7 @@ src/validations/    Form rules
 - The cart holds one set of options per pizza
 - The menu is edited in the database, not in the admin area
 - Some labels in the menu and cart are only in English
-- Automated tests cover pricing only
+- Automated tests cover pricing and the attempt limit only
 
 ## Credits
 

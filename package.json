@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "prisma generate && DATABASE_URL=${DATABASE_URL_UNPOOLED:-$DATABASE_URL} prisma migrate deploy && prisma db seed && next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test src/lib/cart.test.mjs"
+    "test": "node --test src/lib/cart.test.mjs src/lib/attempts.test.mjs"
   },
   "prisma": {
     "seed": "node prisma/seed.mjs"

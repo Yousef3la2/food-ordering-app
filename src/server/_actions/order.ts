@@ -1,5 +1,6 @@
 "use server";
 
+import { tooManyAttempts } from "@/lib/attempts";
 import {
   CartLine,
   deliveryFee,
@@ -64,6 +65,13 @@ export const createOrder = async (
       return {
         status: 401,
         message: translations.messages.userNotFound,
+        formData,
+      };
+    }
+    if (await tooManyAttempts(db, `order:${user.id}`, 10, 60)) {
+      return {
+        status: 429,
+        message: translations.messages.tooManyAttempts,
         formData,
       };
     }
