@@ -65,7 +65,7 @@ The app runs on Vercel with a Neon PostgreSQL database, both on their free plans
 
 1. Import this repository in Vercel.
 2. Add `NEXTAUTH_SECRET` as an environment variable. `NEXTAUTH_URL` is not needed there.
-3. In the project's Storage tab, create a Neon database and connect it. This adds `DATABASE_URL`.
+3. In the project's Storage tab, create a Neon database and connect it. This adds `DATABASE_URL`. The build removes `-pooler` from its host to create the tables, because Prisma migrations need a direct connection.
 4. Deploy. Only the production branch is built, because pull requests have no database. The build creates the tables and adds the sample menu to an empty database.
 
 ## Commands
