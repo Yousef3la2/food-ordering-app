@@ -16,8 +16,17 @@ export const getCartQuantity = (cart: CartItem[]) => {
   return cart.reduce((quantity, item) => item.quantity! + quantity, 0);
 };
 
-export const getItemQuantity = (id: string, cart: CartItem[]) => {
-  return cart.find((item) => item.id === id)?.quantity || 0;
+// The same pizza with other options is another line in the cart
+export const getLineKey = ({
+  id,
+  size,
+  dough,
+  extras = [],
+}: Pick<CartItem, 'id' | 'size' | 'dough' | 'extras'>) =>
+  [id, size?.id, dough?.id, ...extras.map((extra) => extra.id).sort()].join('|');
+
+export const getItemQuantity = (key: string, cart: CartItem[]) => {
+  return cart.find((item) => getLineKey(item) === key)?.quantity || 0;
 };
 
 export const getSubTotal = (cart: CartItem[]) => {

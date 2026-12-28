@@ -1,34 +1,37 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import { RadioGroup, RadioGroupItem } from "../ui/radio-group";
 import { Label } from "../ui/label";
 import { formatCurrency } from "@/lib/formatters";
+import { Translations } from "@/types/translations";
 import { Dough } from "@prisma/client";
 
 function DoughType({
   types,
+  options,
   selectedDough,
   setSelectedDough,
 }: {
   types: Dough[];
+  options: Translations["menuItem"]["options"];
   selectedDough: Dough;
   setSelectedDough: React.Dispatch<React.SetStateAction<Dough>>;
 }) {
   return (
-    <RadioGroup defaultValue="comfortable" className="grid grid-cols-2 gap-4">
+    <RadioGroup
+      value={selectedDough?.id}
+      onValueChange={(id) =>
+        setSelectedDough(types.find((type) => type.id === id)!)
+      }
+      className="grid grid-cols-2 gap-4"
+    >
       {types.map((type) => (
         <div
           key={type.id}
-          className="flex items-center space-x-2 border border-gray-100 rounded-md p-4"
+          className="flex items-center gap-2 border border-gray-100 rounded-md p-4"
         >
-          <RadioGroupItem
-            value={selectedDough.name}
-            id={type.id}
-            checked={selectedDough.id === type.id}
-            onClick={() => setSelectedDough(type)}
-          />
+          <RadioGroupItem value={type.id} id={type.id} />
           <Label htmlFor={type.id}>
-            {type.name} {formatCurrency(type.price)}
+            {options[type.name]} {formatCurrency(type.price)}
           </Label>
         </div>
       ))}

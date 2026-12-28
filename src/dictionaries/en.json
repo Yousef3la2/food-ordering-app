@@ -109,7 +109,38 @@
       "deleteUserSucess": "User deleted successfull"
     },
     "menuItem": {
-      "addToCart": "Add to cart"
+      "addToCart": "Add to cart",
+      "pickSize": "Pick your size",
+      "chooseDough": "Choose the dough",
+      "anyExtras": "Any extras?",
+      "inCart": "in cart",
+      "remove": "Remove",
+      "size": "Size",
+      "dough": "Dough",
+      "extras": "Extras",
+      "options": {
+        "Small": "Small",
+        "Meduim": "Medium",
+        "Large": "Large",
+        "Pan": "Pan",
+        "ThinAndCrispy": "Thin and crispy",
+        "StuffedCrust": "Stuffed crust",
+        "BeefAndCheddarStuffed": "Beef and cheddar stuffed",
+        "CheesyBites": "Cheesy bites",
+        "Cheese": "Cheese",
+        "Pepper": "Pepper",
+        "Garlic": "Garlic",
+        "Tomato": "Tomato",
+        "Mushroom": "Mushroom",
+        "Olives": "Olives",
+        "Pepperoni": "Pepperoni",
+        "Onion": "Onion"
+      }
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "We could not find this page.",
+      "home": "Back to home"
     },
     "profile": {
       "title": "Profile",
@@ -235,7 +266,10 @@
       "signInToOrder": "Sign in to place your order",
       "orderPlaced": "Your order was placed",
       "orderNumber": "Order number",
-      "cartChanged": "Some items or prices changed, so we updated your cart. Check it and order again."
+      "cartChanged": "Some items or prices changed, so we updated your cart. Check it and order again.",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "total": "Total"
     },
     "demoNotice": "Demo site: orders are not real and nothing is delivered. Please do not enter real personal details.",
     "copyRight": "© 2025 All rights reserved",

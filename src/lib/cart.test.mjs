@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getTotalAmount, priceCart } from "./cart.ts";
+import { getItemQuantity, getLineKey, getTotalAmount, priceCart } from "./cart.ts";
 
 const pizza = {
   id: "pizza",
@@ -36,4 +36,13 @@ test("a product without sizes or dough needs neither", () => {
   const drink = { ...pizza, id: "drink", basePrice: 20, Size: [], Dough: [], extras: [] };
   const cart = priceCart([{ id: "drink", extraIds: [], quantity: 1 }], [drink]);
   assert.equal(getTotalAmount(cart), 45);
+});
+
+test("other options make another cart line, the order of extras does not", () => {
+  const [large] = priceCart([{ ...line, extraIds: ["cheese", "olives"] }], [pizza]);
+  const [small] = priceCart([{ ...line, sizeId: "small", quantity: 1 }], [pizza]);
+  assert.equal(getLineKey(large), getLineKey({ ...large, extras: [...large.extras].reverse() }));
+  assert.equal(getItemQuantity(getLineKey(large), [small, large]), 2);
+  assert.equal(getItemQuantity(getLineKey(small), [small, large]), 1);
+  assert.equal(getTotalAmount([small, large]), 125 + 360 + 25);
 });

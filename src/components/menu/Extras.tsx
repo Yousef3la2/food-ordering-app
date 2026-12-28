@@ -1,14 +1,17 @@
 import { Checkbox } from "../ui/checkbox";
 import { Label } from "../ui/label";
 import { formatCurrency } from "@/lib/formatters";
+import { Translations } from "@/types/translations";
 import { Extra } from "@prisma/client";
 
 function Extras({
   extras,
+  options,
   selectedExtras,
   setSelectedExtras,
 }: {
   extras: Extra[];
+  options: Translations["menuItem"]["options"];
   selectedExtras: Extra[];
   setSelectedExtras: React.Dispatch<React.SetStateAction<Extra[]>>;
 }) {
@@ -27,7 +30,7 @@ function Extras({
       {extras.map((extra) => (
         <div
           key={extra.id}
-          className="flex items-center space-x-2 border border-gray-100 rounded-md p-4"
+          className="flex items-center gap-2 border border-gray-100 rounded-md p-4"
         >
           <Checkbox
             id={String(extra.id)}
@@ -38,7 +41,7 @@ function Extras({
             htmlFor={String(extra.id)}
             className="text-sm text-accent font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
           >
-            {extra.name} {formatCurrency(extra.price)}
+            {options[extra.name]} {formatCurrency(extra.price)}
           </Label>
         </div>
       ))}

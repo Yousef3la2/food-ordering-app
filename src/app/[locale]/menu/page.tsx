@@ -1,8 +1,11 @@
 import Menu from "@/components/menu";
+import { getCurrentLocale } from "@/lib/getCurrentLocale";
+import getTrans from "@/lib/translation";
 import { getProductsByCategory } from "@/server/db/products";
 
 async function MenuPage() {
   const categorites = await getProductsByCategory();
+  const { noProductsFound } = await getTrans(await getCurrentLocale());
   return (
     <main>
       {categorites.length > 0 ? (
@@ -17,7 +20,7 @@ async function MenuPage() {
           </section>
         ))
       ) : (
-        <p className="text-accent text-center py-20">No Products Found</p>
+        <p className="text-accent text-center py-20">{noProductsFound}</p>
       )}
     </main>
   );
