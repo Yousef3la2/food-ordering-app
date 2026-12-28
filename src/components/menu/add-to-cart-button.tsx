@@ -35,19 +35,13 @@ function AddToCartButton({
   const cart = useAppSelector(selectCartItems);
   const dispatch = useAppDispatch();
   const defaultSize =
-    cart.find((element) => element.id === item.id)?.size ||
-    item.Size.find((size) => size.name === ProductSizes.Small);
-
+    item.Size.find((size) => size.name === ProductSizes.Small) ?? item.Size[0];
   const defaultDough =
-    cart.find((element) => element.id === item.id)?.dough ||
-    item.Dough.find((dough) => dough.name === DoughTypes.Pan);
+    item.Dough.find((dough) => dough.name === DoughTypes.Pan) ?? item.Dough[0];
 
-  const defaultExtras =
-    cart.find((element) => element.id === item.id)?.extras || [];
-
-  const [selectedSize, setSelectedSize] = useState<Size>(defaultSize!);
-  const [selectedDough, setSelectedDough] = useState<Dough>(defaultDough!);
-  const [selectedExtras, setSelectedExtras] = useState<Extra[]>(defaultExtras);
+  const [selectedSize, setSelectedSize] = useState<Size>(defaultSize);
+  const [selectedDough, setSelectedDough] = useState<Dough>(defaultDough);
+  const [selectedExtras, setSelectedExtras] = useState<Extra[]>([]);
 
   const lineKey = getLineKey({
     id: item.id,

@@ -18,17 +18,9 @@ type CartState = {
   items: CartItem[];
 };
 
-// Initialize cart items safely for SSR
-const getInitialCartItems = (): CartItem[] => {
-  if (typeof window !== 'undefined') {
-    const savedCartItems = localStorage.getItem('cartItems');
-    return savedCartItems ? JSON.parse(savedCartItems) : [];
-  }
-  return []; // Return empty array during SSR
-};
-
+// Starts empty like the server's page; ReduxProvider loads the saved cart after that
 const initialState: CartState = {
-  items: getInitialCartItems(),
+  items: [],
 };
 
 export const cartSlice = createSlice({

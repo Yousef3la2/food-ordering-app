@@ -11,17 +11,12 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { Translations } from "@/types/translations";
 import { Trash2 } from "lucide-react";
 import Image from "next/image";
-import { useEffect } from "react";
 
 function CartItems({ translations }: { translations: Translations }) {
   const { cart: text, menuItem } = translations;
   const cart = useAppSelector(selectCartItems);
   const dispatch = useAppDispatch();
   const subTotal = getSubTotal(cart);
-
-  useEffect(() => {
-    localStorage.setItem("cartItems", JSON.stringify(cart));
-  }, [cart]);
 
   return (
     <div>
