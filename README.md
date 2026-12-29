@@ -1,5 +1,7 @@
 # Pizza Ordering App
 
+[![Checks](https://github.com/Yousef3la2/food-ordering-app/actions/workflows/checks.yml/badge.svg)](https://github.com/Yousef3la2/food-ordering-app/actions/workflows/checks.yml)
+
 A pizza ordering site in English and Arabic. Customers build a cart, place an order and pay on delivery. Admins see the orders and mark them as paid.
 
 **[Try the live demo](https://food-ordering-app-coral-nine.vercel.app)**. Orders there are not real.
